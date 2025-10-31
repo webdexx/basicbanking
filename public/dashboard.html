@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="../css/dashboard.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.3.1/css/all.min.css"
+      integrity="sha512-KulI0psuJQK8UMpOeiMLDXJtGOZEBm8RZNTyBBHIWqoXoPMFcw+L5AEo0YMpsW8BfiuWrdD1rH6GWGgQBF59Lg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div class="header">
+        <div class="logo">
+          <h1><img src="../assets/logo.png" alt="Logo" /></h1>
+        </div>
+        <ul>
+          <li>
+            <a href="profile.html"><i class="far fa-user"></i> Profile</a>
+          </li>
+          <li>
+            <a href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+          </li>
+          <li>
+            <a href="notifications.html"
+              ><i class="fas fa-bell"></i> Notifications</a
+            >
+          </li>
+          <li>
+            <a href="" onclick="logout()"
+              ><i class="fas fa-sign-out-alt"></i> Logout</a
+            >
+          </li>
+        </ul>
+      </div>
+      <div class="sidebar">
+        <ul class="nav-links">
+          <input type="text" placeholder="Search..." />
+          <li>
+            <a href="transactions.html"
+              ><i class="fas fa-home"></i> Transactions</a
+            >
+          </li>
+          <li>
+            <a href="accounts.html"
+              ><i class="fas fa-university"></i> Accounts</a
+            >
+          </li>
+          <li>
+            <a href="reports.html"><i class="fas fa-chart-line"></i> Reports</a>
+          </li>
+          <li>
+            <ul>
+              <li>
+                <a href="users.html"
+                  ><i class="fas fa-user-friends"></i> Users</a
+                >
+              </li>
+              <li>
+                <a href="roles.html"><i class="fas fa-shield-alt"></i> Roles</a>
+              </li>
+              <li>
+                <a href="settings.html"><i class="fas fa-cogs"></i> Settings</a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <div class="main">
+        <h1>Dashboard</h1>
+        <p>Welcome to your dashboard, <span id="usernameDisplay">Cooldude</span>!</p>
+
+        <div class="card-container">
+          <div class="card bg-primary">
+            <div class="">
+              <p>
+                View Your Account Balance
+                <i class="far fa-eye-slash" onclick="ShowBalance()" id="toggleBalanceVisibility"></i>
+              </p>
+              <div class="divider"></div>
+              <p class="text-primary balanceElement">₹*****/-</p>
+              <div class="divider"></div>
+              <button>
+                Download Statement <i class="far fa-arrow-alt-circle-down"></i>
+              </button>
+            </div>
+          </div>
+          <div class="card bg-primary">
+            <div class="recent-transactions">
+              <h3>Recent Transactions</h3>
+              <div class="divider"></div>
+              <table class="transactions-table" id="recentTransactions">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Recent Transaction</th>
+                    <th>Amount</th>
+                    <th>Dr/Cr</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>2023-01-01</td>
+                    <td>Transaction 1</td>
+                    <td>₹1,000/-</td>
+                  </tr>
+                  <tr>
+                    <td>2023-01-02</td>
+                    <td>Transaction 2</td>
+                    <td>₹2,000/-</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="card-container">
+          <div class="card bg-primary">
+            <p>What do you want to do?</p>
+            <div class="divider"></div>
+            <form action="" class="" id="transactionForm">
+              <select name="action" id="">
+                <option value="deposit">Deposit Funds</option>
+                <option value="withdraw">Withdraw Funds</option>
+              </select>
+              <input type="text" placeholder="Enter amount">
+              <button type="submit">Submit</button>
+            </form>
+            
+          </div>
+
+          <div class="card bg-primary">
+            <div class="">
+              <p>Categories most spent on</p>
+              <div class="divider"></div>
+              <table class="transactions-table" id="categoriesSpent">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Recent Transaction</th>
+                    <th>Dr/Cr</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>2023-01-01</td>
+                    <td>Transaction 1</td>
+                    <td>₹1,000/-</td>
+                  </tr>
+                  <tr>
+                    <td>2023-01-02</td>
+                    <td>Transaction 2</td>
+                    <td>₹2,000/-</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card bg-primary">
+            <div class="">
+              <p>Total Outstanding <i class="fas fa-wallet"></i></p>
+              <div class="divider"></div>
+              <p class="text-primary" id="outstandingDisplay">₹20,000/-</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-container">
+          <div class="card bg-red flex">
+            <h2>Open a savings account for Free</h2>
+            <button>Open Now</button>
+          </div>
+        </div>
+
+        <div class="card-container">
+          <div class="footer-menu">
+            <a href="help.html">Help</a>
+            <a href="privacy.html">Privacy</a>
+            <a href="terms.html">Terms</a>
+            <a href="contact.html">Contact Us</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer">
+        <p>&copy; 2029 Basic Banking</p>
+      </div>
+    </div>
+
+    <script>
+      window.onload = async function () {
+        const loggedInUser = sessionStorage.getItem("loggedInUser");
+
+        if (!loggedInUser) {
+          // If no user is logged in, redirect to login page
+          window.location.href = "login.html";
+          return;
+        }
+
+        console.log("Logged in as:", loggedInUser);
+
+        // Fetch user data *after* verifying session
+        try {
+          const res = await fetch("../data/account.json");
+          if (!res.ok) throw new Error("Network response was not ok");
+
+          const data = await res.json();
+
+          // Check if user exists in JSON
+          if (!data[loggedInUser]) {
+            console.error("User not found in JSON data.");
+            alert("User data not found!");
+            return;
+          }
+
+          // Display balance
+        
+          document.getElementById("usernameDisplay").innerText = data[loggedInUser].name.toUpperCase();
+          document.title = `${data[loggedInUser].name}'s Banking Account`;
+          document.getElementById("outstandingDisplay").innerHTML = `<p>Outstanding Amount - <span class='red'>₹${data[loggedInUser].account.outstanding_amount.toLocaleString('en-IN')}/-</span></p>`;
+          document.getElementById("recentTransactions").querySelector("tbody").innerHTML = data[loggedInUser].account.transactions
+            .slice(0, 5) // Show only latest 5 transactions
+            .map(
+              (tx) => `
+              <tr>
+                <td>${tx.date}</td>
+                <td>${tx.msg}</td>
+                <td>₹${tx.amount.toLocaleString('en-IN')}/-</td>
+                <td>${tx.type === "deposit" ? "<span class='green'>Deposit <i class='fas fa-sort-down'></i></span>" : "<span class='red'>Withdrawal <i class='fas fa-sort-up'></i></span>"}</td>
+              </tr>
+            `
+            )
+            .join("");
+        
+        } catch (error) {
+          console.error("Error fetching data:", error);
+        }
+      };
+
+      // ✅ Logout Function
+      function logout() {
+        sessionStorage.removeItem("loggedInUser"); // Clear session
+        alert("You have been logged out.");
+        window.location.href = "login.html";
+      }
+
+      // ✅ Optional: Manual Balance Refresh Button
+      async function ShowBalance() {
+        const loggedInUser = sessionStorage.getItem("loggedInUser");
+        const balanceElement = document.querySelector(".balanceElement");
+        const toggleIcon = document.getElementById("toggleBalanceVisibility");
+        const isHidden = toggleIcon.classList.contains("fa-eye-slash");
+        toggleIcon.className = isHidden
+          ? "far fa-eye"
+          : "far fa-eye-slash";
+        try {
+          const res = await fetch("../data/account.json");
+          const data = await res.json();
+
+          if (data[loggedInUser]) {
+            const balance = data[loggedInUser].account.balance;
+            balanceElement.textContent = `₹${balance.toLocaleString(
+              "en-IN"
+            )}/-`;
+            if (isHidden) {
+              balanceElement.textContent = `₹${balance.toLocaleString(
+                "en-IN"
+              )}/-`;
+            } else {
+              balanceElement.textContent = "₹*****/-";
+            }
+          }
+        } catch (err) {
+          console.error("Error refreshing balance:", err);
+        }
+      }
+    </script>
+
+<script>
+  // Handle transaction form submission
+  document.getElementById("transactionForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const action = this.action.value;
+    const amount = parseFloat(this.querySelector('input[type="text"]').value);
+    if (isNaN(amount) || amount <= 0) {
+      alert("Please enter a valid amount.");
+      return;
+    }
+    alert(`You have chosen to ${action} ₹${amount.toLocaleString('en-IN')}/-`);
+    // Here you would typically send this data to the server
+    async function updateBalance() {
+      const loggedInUser = sessionStorage.getItem("loggedInUser");
+      try {
+        const res = await fetch("../data/account.json");
+        const data = await res.json();
+        if (data[loggedInUser]) {
+          let currentBalance = data[loggedInUser].account.balance;
+          if (action === "deposit") {
+            currentBalance += amount;
+          } else if (action === "withdraw") {
+            if (amount > currentBalance) {
+              alert("Insufficient balance for this withdrawal.");
+              return;
+            }
+            currentBalance -= amount;
+          }
+          data[loggedInUser].account.balance = currentBalance;
+          document.querySelector(".balanceElement").textContent = `₹${currentBalance.toLocaleString('en-IN')}/-`;
+          alert(`Transaction successful! New balance: ₹${currentBalance.toLocaleString('en-IN')}/-`);
+        }
+      } catch (err) {
+        console.error("Error updating balance:", err);
+      }
+    }
+    updateBalance();
+    this.reset(); // Clear the form
+  });
+</script>
+
+</body>
+</html>

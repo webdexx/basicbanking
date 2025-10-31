@@ -1,0 +1,25 @@
+{
+    "users": [
+        {
+        "id": "A10259",
+        "username": "johndoe",
+        "password": "password123",
+        "full_name": "John Doe",
+        "email": "johndoe@example.com"
+    },
+    {
+        "id": "A10260",
+        "username": "janedoe",
+        "password": "pass456",
+        "full_name": "Jane Doe",
+        "email": "janedoe@example.com"
+    },
+    {
+        "id": "A12060",
+        "username": "ashu380",
+        "password": "Chahat@321",
+        "full_name": "Alice Wonderland",
+        "email": "alicew@example.com"
+    }
+    ]
+}
