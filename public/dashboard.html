@@ -199,8 +199,7 @@
         const loggedInUser = sessionStorage.getItem("loggedInUser");
 
         if (!loggedInUser) {
-          // If no user is logged in, redirect to login page
-          window.location.href = "login.html";
+          window.location.href = "login.html"; // If no user is logged in, redirect to login page
           return;
         }
 
@@ -247,7 +246,6 @@
       // ✅ Logout Function
       function logout() {
         sessionStorage.removeItem("loggedInUser"); // Clear session
-        alert("You have been logged out.");
         window.location.href = "login.html";
       }
 
