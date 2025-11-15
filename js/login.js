@@ -11,9 +11,15 @@
           const username = form
             .querySelector('input[name="username"]')
             .value.trim();
+            const pwd = form.querySelector('input[name="password"]');
           const password = form
             .querySelector('input[name="password"]')
             .value.trim();
+          const viewPass = form.querySelector('#passwordView');
+        pwd.addEventListener("input", () => {
+            viewPass.innerText = pwd.value.trim();
+            console.log(password);
+        })
 
           if (!username || !password) {
             errBox.textContent = "Please fill in both fields.";
@@ -47,9 +53,10 @@
 
             if (match) {
               sessionStorage.setItem("loggedInUser", username);
+              sessionStorage.setItem("dx_message", "Successfully set Item");
               window.location.href = "dashboard.html";
             } else {
-              errBox.textContent = "**Invalid credentials**";
+              errBox.textContent = "*Invalid credentials";
               form.querySelector('input[name="password"]').focus();
             }
           } catch (err) {
